@@ -1,0 +1,82 @@
+:root {
+  --paper: #f6f1e7;
+  --ink: #1d1b18;
+  --muted: #6b645a;
+  --rule: #d9cfbd;
+  --accent: #8a2b1f;
+  --card: #fbf8f2;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #171513; --ink: #ece6da; --muted: #a39b8e; --rule: #3a342c; --accent: #e08a72; --card: #1f1c19; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 18px/1.65 var(--serif);
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+code { font-size: .85em; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+.hero {
+  max-width: 46rem; margin: 0 auto; padding: 18vh 1.5rem 4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.kicker { font: 600 .8rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.5rem; }
+h1 { font-size: clamp(2.8rem, 9vw, 5rem); line-height: 1; margin: 0; font-weight: 400; letter-spacing: -.01em; }
+.dates { font: .95rem/1.4 var(--sans); color: var(--muted); margin: 1.25rem 0 2rem; }
+.lede { font-size: 1.3rem; line-height: 1.5; margin: 0; max-width: 36rem; }
+
+main { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
+h2 { font: 600 .8rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 1.75rem; }
+.prose p { margin: 0 0 1.1em; }
+.note { color: var(--muted); font-size: 1rem; margin: 0 0 1.5rem; }
+
+.milestones { list-style: none; margin: 0; padding: 0; }
+.milestones li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: .6rem 0; border-top: 1px dotted var(--rule); }
+.milestones li:first-child { border-top: 0; }
+.milestones .y { font-variant-numeric: tabular-nums; color: var(--accent); }
+
+.archive { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+.archive li { position: relative; }
+.archive li::before { content: ""; position: absolute; left: -4px; top: 1.05rem; width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+.archive li.has-note::before { background: var(--accent); }
+.archive a {
+  display: grid; grid-template-columns: 3.5rem 5.5rem 1fr; align-items: baseline; gap: .75rem;
+  padding: .55rem .75rem .55rem 1.25rem; border-radius: 0 6px 6px 0;
+  color: var(--ink); text-decoration: none; transition: background .15s;
+}
+.archive a:hover { background: var(--card); }
+.archive a:hover .y { color: var(--accent); }
+.archive .y { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.archive .d { font: .8rem/1.3 var(--sans); color: var(--muted); }
+.archive .n { font: .88rem/1.4 var(--sans); color: var(--muted); }
+.archive .has-note .y { color: var(--accent); }
+.more { margin: 1.5rem 0 0; font: .95rem var(--sans); }
+
+.list { border-bottom: 0; }
+.soon {
+  display: inline-block; margin: .5rem 0 0; padding: .5rem .9rem;
+  font: .9rem/1.4 var(--sans); color: var(--muted);
+  border: 1px dashed var(--rule); border-radius: 6px;
+}
+
+footer { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; border-top: 1px solid var(--rule); font: .85rem/1.6 var(--sans); color: var(--muted); }
+footer p { margin: 0 0 .5rem; }
+.small { font-size: .78rem; }
+
+@media (max-width: 30rem) {
+  body { font-size: 17px; }
+  .hero { padding-top: 12vh; }
+  .archive a { grid-template-columns: 3.2rem 1fr; }
+  .archive .n { grid-column: 2; }
+  .milestones li { grid-template-columns: 3.5rem 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .archive a { transition: none; } }
+.cta { margin-top: 2rem; padding: 1rem 1.2rem; background: var(--card); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; }
+.cta a { font: 600 1rem var(--sans); text-decoration: none; }
+.cta span { font: .88rem/1.5 var(--sans); color: var(--muted); }

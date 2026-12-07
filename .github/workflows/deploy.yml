@@ -1,0 +1,38 @@
+name: deploy
+
+# public/ dizinini wrangler ile Cloudflare'e yayınlar.
+# İki repo secret'ı gerekir (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   "Edit Cloudflare Workers" şablonuyla oluşturulan token
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare panelinden
+# Secret yoksa iş hata vermez, yalnız uyarı yazar.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare
+        if: env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+          wranglerVersion: "4.171.0"
+      - name: Cloudflare secrets missing
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID yok; site yayınlanmadı."

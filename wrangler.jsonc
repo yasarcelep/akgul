@@ -1,0 +1,17 @@
+// Yalnız statik dosya sunan Cloudflare Worker: public/ altındaki anma sayfası.
+// Cloudflare'de elle kurulacak bir şey yok; .github/workflows/deploy.yml her main
+// push'unda yayınlar. Kendi makinenden: npx wrangler deploy
+// akgul.tr zone'u Cloudflare hesabında olmalı (nameserver'lar Cloudflare'e taşınmış).
+{
+  "name": "akgul",
+  "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "akgul.tr", "custom_domain": true },
+    { "pattern": "www.akgul.tr", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
